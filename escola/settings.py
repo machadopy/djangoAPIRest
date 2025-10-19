@@ -8,6 +8,9 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
+
+token: 90a9cac6d7bb5c917f1d747ba9c4e3355ec39eb5
+token teste: ae6a775b346a1d46de6385233f2b1881ede26915
 """
 
 import os
@@ -41,6 +44,7 @@ INSTALLED_APPS = [
     
     'django_filters',
     'rest_framework',
+    'rest_framework.authtoken',
 
     'cursos',
 ]
@@ -128,12 +132,23 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 #DRF
 
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHETICATION_CLASSES': (
-        'rest_framework.authentication.SessionAuthentication',
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        #'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.TokenAuthentication',
      ),
      'DEFAULT_PERMISSION_CLASSES':(
-       'rest_framework.permissions.IsAuthenticatedOrReadOnly',  
-     )
+       'rest_framework.permissions.IsAuthenticatedOrReadOnly',
+     ),
+     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+     'PAGE_SIZE': 10,
+     'DEFAULT_THROTTLE_CLASSES':(
+        'rest_framework.throttling.AnonRateThrottle',
+        'rest_framework.throttling.UserRateThrottle'
+     ),
+     'DEFAULT_THROTTLE_RATES':{
+        'anon':'50/minute',
+        'user': '100/minute'
+     }
     
 
 }

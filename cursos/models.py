@@ -18,6 +18,7 @@ class Curso(Base):
     class META:
         verbose_name = 'Curso'
         verbose_name_plural = 'Cursos'
+        ordering =['id']
 
     def __str__(self):
         return self.titulo
